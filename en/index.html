@@ -1019,7 +1019,7 @@ document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click'
     allCard: '🌟 心愿都实现啦 · 留下来看日落吧', nightCard: '🌙 晚安…明天还有新心愿',
     newDay: d => `☀️ 第 ${d} 天，新的心愿来啦`, sunset: '夕阳好美呀～', photoAsk: '📸 一起拍张合照吧？点「拍照」',
     night: '看，萤火虫～ ✨', photoBtn: '拍照', save: '保存照片', share: '分享', close: '关闭',
-    hold: '手机上长按照片就能保存', when: ['阳光正好', '夕阳下', '星空下'],
+    hold: '长按照片（电脑上右键）就能保存', when: ['阳光正好', '夕阳下', '星空下'],
     dayLine: (d, k) => `相伴第 ${d} 天` + (k ? ` · 实现了 ${k} 个心愿` : ''), brand: '我的小奶牛',
     shareText: '来认领你的奶牛吧 🐄 https://jooozhu320-nyu.github.io/little-cow/', muddy: '我在泥里打了个滚… 🫧',
     photoTitle: n => `我和${n}`
@@ -1030,7 +1030,7 @@ document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click'
     allCard: '🌟 All wishes came true · stay for the sunset', nightCard: '🌙 Good night… new wishes tomorrow',
     newDay: d => `☀️ Day ${d}! New wishes are here`, sunset: 'The sunset is so pretty~', photoAsk: '📸 Take a photo together? Tap Photo',
     night: 'Look, fireflies~ ✨', photoBtn: 'Photo', save: 'Save photo', share: 'Share', close: 'Close',
-    hold: 'On a phone, press and hold the photo to save it', when: ['a sunny day', 'golden sunset', 'under the stars'],
+    hold: 'Press and hold (or right-click) the photo to save it', when: ['a sunny day', 'golden sunset', 'under the stars'],
     dayLine: (d, k) => `Day ${d} together` + (k ? ` · ${k} wish${k === 1 ? '' : 'es'} came true` : ''), brand: 'My Little Cow',
     shareText: 'Adopt your own cow 🐄 https://jooozhu320-nyu.github.io/little-cow/', muddy: 'I rolled in the mud… 🫧',
     photoTitle: n => `${n} & me`
@@ -1352,6 +1352,7 @@ document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click'
   const toBlob = url => { const [h, b] = url.split(','), bin = atob(b), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type: 'image/jpeg' }); };
   let canShare = false; try { canShare = !!(navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.jpg', { type: 'image/jpeg' })] })); } catch (e) {}
   if (!canShare) pShare.style.display = 'none';
+  if (window.langUrl('zh') === null) document.getElementById('pSave').style.display = 'none';   // embedded viewers allow no downloads
   async function takePhoto() {
     photoBtn.classList.remove('pulse');
     shutter(); flash.classList.add('on'); setTimeout(() => flash.classList.remove('on'), 60);
