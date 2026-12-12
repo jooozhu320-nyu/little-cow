@@ -234,6 +234,59 @@ window.langUrl = function (l) {
   .cardLang { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; }
   .cardLang button { border: 0; background: #F4F8EF; color: #3A5A2A; border-radius: 99px; padding: 5px 12px; font-size: 13px; cursor: pointer; font-family: inherit; }
   .cardLang button.on { background: #FFE9A8; box-shadow: inset 0 0 0 2px #F5B935; font-weight: 700; }
+  /* ---------- a day on the meadow ---------- */
+  #stars { position: absolute; left: 0; right: 0; top: 0; height: 60vh; z-index: 5; pointer-events: none; opacity: 0; }
+  #stars i { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px rgba(255,255,255,.8); animation: starTw 2.6s ease-in-out infinite; }
+  @keyframes starTw { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+  .sun { transition: transform 1s linear, box-shadow 1s; }
+  .moon { position: absolute; top: 9vh; right: 26vw; width: 56px; height: 56px; border-radius: 50%; z-index: 5; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle at 40% 38%, #FFFBEA, #FFF1B8 70%, #F5E09A); box-shadow: 0 0 40px 12px rgba(255,244,200,.35); transition: transform 1s linear; }
+  #dusk { position: fixed; inset: 0; z-index: 4; pointer-events: none; mix-blend-mode: multiply; opacity: 0; }
+  #cow .flip { transition: transform .25s, filter 1s; }
+  #flies { position: fixed; left: 0; right: 0; bottom: 0; height: 46vh; z-index: 6; pointer-events: none; opacity: 0; }
+  #flies i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #FFF6A8; box-shadow: 0 0 10px 4px rgba(255,240,140,.75);
+    animation: fly 6s ease-in-out infinite alternate; }
+  @keyframes fly { 0% { transform: translate(0,0); opacity: .2; } 30% { opacity: 1; } 60% { transform: translate(var(--fx), var(--fy)); opacity: .45; }
+    100% { transform: translate(calc(var(--fx) * -.6), calc(var(--fy) * .8)); opacity: 1; } }
+  #flash { position: fixed; inset: 0; z-index: 105; background: #fff; opacity: 0; pointer-events: none; transition: opacity .5s; }
+  #flash.on { opacity: .9; transition: none; }
+  /* wishes */
+  #wish { position: absolute; top: 162px; left: 16px; z-index: 20; width: 210px; background: rgba(255,255,255,.92); border-radius: 16px;
+    padding: 9px 12px 10px; box-shadow: 0 6px 18px rgba(0,0,0,.08); cursor: pointer; opacity: 0; transform: translateY(-6px);
+    transition: opacity .35s, transform .35s; pointer-events: none; }
+  #wish.show { opacity: 1; transform: none; pointer-events: auto; }
+  #wish .wt { font-size: 12px; color: #7A6A50; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  #wish .dots { white-space: nowrap; }
+  #wish .dots i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #E6E1D6; margin-left: 4px; transition: background .3s; }
+  #wish .dots i.on { background: #F5B935; }
+  #wish .wx { font-size: 14px; color: #2E3B25; font-weight: 700; margin-top: 4px; line-height: 1.3; }
+  #wish .wp { font-size: 12px; color: #4FA332; font-weight: 800; margin-left: 4px; white-space: nowrap; }
+  #wish .wh { font-size: 11px; color: #8A8A7A; margin-top: 3px; line-height: 1.3; }
+  #wish .wh:empty { display: none; }
+  #wish.done { animation: wishPop .6s ease-out; }
+  @keyframes wishPop { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  /* sound + photo */
+  #soundBtn { position: absolute; top: 16px; right: 16px; z-index: 22; width: 40px; height: 40px; border-radius: 50%; border: 0;
+    background: rgba(255,255,255,.88); font-size: 18px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+  .tool.photo.pulse { animation: camPulse 1s ease-in-out infinite; }
+  @keyframes camPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,150,80,0); transform: scale(1); } 50% { box-shadow: 0 0 0 6px rgba(255,150,80,.35); transform: scale(1.06); } }
+  #photoBox { position: fixed; inset: 0; z-index: 110; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 12px;
+    background: rgba(40,30,20,.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 16px; cursor: auto; }
+  #photoBox.open { display: flex; }
+  #photoBox img { max-width: min(92vw, 460px); max-height: 66vh; border-radius: 10px; box-shadow: 0 18px 50px rgba(0,0,0,.3); animation: popIn .35s ease-out;
+    -webkit-user-select: auto; user-select: auto; -webkit-touch-callout: default; }
+  #photoBox .pRow { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  #photoBox button { border: 0; border-radius: 14px; padding: 11px 16px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; background: #fff; color: #2E3B25; }
+  #photoBox button.main { background: linear-gradient(135deg, #7CC44F, #4FA332); color: #fff; }
+  #photoBox small { color: #fff; font-size: 12px; opacity: .9; text-align: center; }
+  @media (max-width: 760px) {
+    #wish { padding: 8px 10px; }
+    #wish .wx { font-size: 13px; }
+    #soundBtn { top: 12px; right: 12px; width: 36px; height: 36px; font-size: 16px; }
+    .toolbar { gap: 5px; padding: 8px; }
+    .tool { width: 50px; height: 54px; font-size: 20px; }
+    .tool span { font-size: 11px; }
+  }
 </style>
 </head>
 <body class="custom-cursor">
@@ -955,6 +1008,367 @@ function switchLang(l) {
 }
 if (window.langUrl('zh') === null) document.querySelectorAll('.langBtn, .cardLang').forEach(el => el.remove());
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); if (b.dataset.lang !== window.COW_LANG) switchLang(b.dataset.lang); }));
+
+/* ================= wishes · sounds · sunset · photo ================= */
+(() => {
+  const ZH = window.COW_LANG === 'zh';
+  const TX = ZH ? {
+    cow: '小奶牛', wishOf: n => `💭 ${n}的心愿`, came: k => `✨ 心愿实现啦！（${k}/3）`, yay: '✨ 心愿实现啦！',
+    thanks: ['谢谢你～💕', '你最好啦！', '好开心呀～'], all: '🌟 今天的心愿全部实现啦！',
+    unlocked: it => `收到礼物：${it.emoji} ${it.name}！点 👗 装扮 穿上它`,
+    allCard: '🌟 心愿都实现啦 · 留下来看日落吧', nightCard: '🌙 晚安…明天还有新心愿',
+    newDay: d => `☀️ 第 ${d} 天，新的心愿来啦`, sunset: '夕阳好美呀～', photoAsk: '📸 一起拍张合照吧？点「拍照」',
+    night: '看，萤火虫～ ✨', photoBtn: '拍照', save: '保存照片', share: '分享', close: '关闭',
+    hold: '手机上长按照片就能保存', when: ['阳光正好', '夕阳下', '星空下'],
+    dayLine: (d, k) => `相伴第 ${d} 天` + (k ? ` · 实现了 ${k} 个心愿` : ''), brand: '我的小奶牛',
+    shareText: '来认领你的奶牛吧 🐄 https://jooozhu320-nyu.github.io/little-cow/', muddy: '我在泥里打了个滚… 🫧',
+    photoTitle: n => `我和${n}`
+  } : {
+    cow: 'My cow', wishOf: n => `💭 ${n}'s wish`, came: k => `✨ Wish came true! (${k}/3)`, yay: '✨ Wish came true!',
+    thanks: ['Thank you~ 💕', 'You are the best!', 'Yay, so happy~'], all: "🌟 All of today's wishes came true!",
+    unlocked: it => `A gift for you: ${it.emoji} ${it.name}! Tap 👗 Dress to wear it`,
+    allCard: '🌟 All wishes came true · stay for the sunset', nightCard: '🌙 Good night… new wishes tomorrow',
+    newDay: d => `☀️ Day ${d}! New wishes are here`, sunset: 'The sunset is so pretty~', photoAsk: '📸 Take a photo together? Tap Photo',
+    night: 'Look, fireflies~ ✨', photoBtn: 'Photo', save: 'Save photo', share: 'Share', close: 'Close',
+    hold: 'On a phone, press and hold the photo to save it', when: ['a sunny day', 'golden sunset', 'under the stars'],
+    dayLine: (d, k) => `Day ${d} together` + (k ? ` · ${k} wish${k === 1 ? '' : 'es'} came true` : ''), brand: 'My Little Cow',
+    shareText: 'Adopt your own cow 🐄 https://jooozhu320-nyu.github.io/little-cow/', muddy: 'I rolled in the mud… 🫧',
+    photoTitle: n => `${n} & me`
+  };
+  const WISHES = [
+    { id: 'feed3', ev: 'feed', n: 3, t: ZH ? '想吃三口草 🌿' : 'Three bites of grass, please 🌿', how: ZH ? '用 🌿 喂草，点草地或点她' : 'Use 🌿 Feed, tap the grass or her' },
+    { id: 'hand2', ev: 'hand', n: 2, t: ZH ? '想吃你手里的草 🌾' : 'Feed me from your hand 🌾', how: ZH ? '用 🌿 喂草，直接点她' : 'Use 🌿 Feed, tap right on her' },
+    { id: 'pet5', ev: 'pet', n: 5, t: ZH ? '想被摸摸 💗' : 'Pats, please 💗', how: ZH ? '用 ✋ 摸摸，点她或在她身上划' : 'Use ✋ Pet, tap or stroke her' },
+    { id: 'bath1', ev: 'bath', n: 1, t: ZH ? '滚了一身泥，想洗泡泡澡 🫧' : 'Muddy me wants a bubble bath 🫧', how: ZH ? '用 🧽 洗澡，在她身上来回搓' : 'Use 🧽 Bath, scrub back and forth' },
+    { id: 'find1', ev: 'find', n: 1, t: ZH ? '想要草丛里的宝贝 🔍' : 'Find me a treasure 🔍', how: ZH ? '用 🔍 寻宝，在草地上点点看' : 'Use 🔍 Find, tap around the grass' },
+    { id: 'dress1', ev: 'dress', n: 1, t: ZH ? '想换一身新装扮 👒' : 'Dress me up in something new 👒', how: ZH ? '点 👗 装扮，给她穿上一件' : 'Tap 👗 Dress, put something on her' }
+  ];
+  const nameOf = () => cowName || TX.cow;
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+
+  /* ---------- page pieces ---------- */
+  const make = (tag, id, cls, html) => { const el = document.createElement(tag); if (id) el.id = id; if (cls) el.className = cls; if (html) el.innerHTML = html; return el; };
+  const quiet = el => { ['pointerdown', 'pointermove', 'pointerup'].forEach(t => el.addEventListener(t, e => { e.stopPropagation(); if (t === 'pointermove') cursorEl.style.display = 'none'; })); return el; };
+  const sunEl = document.querySelector('.sun'), cowFlip = document.querySelector('#cow .flip'), panel = document.querySelector('.panel');
+  const stars = make('div', 'stars');
+  for (let i = 0; i < 46; i++) { const s = make('i'); s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 100 + '%'; s.style.animationDelay = (-Math.random() * 2.6) + 's'; const z = 2 + Math.random() * 2.5; s.style.width = s.style.height = z + 'px'; stars.appendChild(s); }
+  document.body.prepend(stars);
+  const moon = make('div', null, 'moon'); sunEl.after(moon);
+  const dusk = make('div', 'dusk'); document.body.appendChild(dusk);
+  const flies = make('div', 'flies');
+  for (let i = 0; i < 16; i++) { const f = make('i'); f.style.left = (4 + Math.random() * 92) + '%'; f.style.top = (8 + Math.random() * 80) + '%'; f.style.setProperty('--fx', (Math.random() * 80 - 40) + 'px'); f.style.setProperty('--fy', (Math.random() * 60 - 30) + 'px'); f.style.animationDelay = (-Math.random() * 6) + 's'; f.style.animationDuration = (4 + Math.random() * 4) + 's'; flies.appendChild(f); }
+  document.body.appendChild(flies);
+  const flash = make('div', 'flash'); document.body.appendChild(flash);
+  const wishEl = quiet(make('div', 'wish', null, '<div class="wt"><span id="wTitle"></span><span class="dots"><i></i><i></i><i></i></span></div><div class="wx"><span id="wText"></span><span class="wp" id="wProg"></span></div><div class="wh" id="wHow"></div>'));
+  document.body.appendChild(wishEl);
+  const soundBtn = quiet(make('button', 'soundBtn')); soundBtn.type = 'button'; document.body.appendChild(soundBtn);
+  const photoBtn = make('button', null, 'tool photo', `📸<span>${TX.photoBtn}</span>`); photoBtn.type = 'button';
+  document.getElementById('toolbar').appendChild(photoBtn);
+  const photoBox = quiet(make('div', 'photoBox', null, `<img id="pImg" alt=""><div class="pRow"><button type="button" class="main" id="pSave">${TX.save}</button><button type="button" id="pShare">${TX.share}</button><button type="button" id="pClose">${TX.close}</button></div><small>${TX.hold}</small>`));
+  document.body.appendChild(photoBox);
+  function placeWish() { const r = panel.getBoundingClientRect(); wishEl.style.top = (r.bottom + 8) + 'px'; wishEl.style.left = r.left + 'px'; wishEl.style.width = r.width + 'px'; }
+  placeWish(); addEventListener('resize', placeWish);
+
+  /* ---------- sound ---------- */
+  let soundOn = true; try { soundOn = localStorage.getItem('my_cow_sound') !== '0'; } catch (e) {}
+  let master = null, windOn = false;
+  function ac() {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    if (!master) { master = actx.createGain(); master.gain.value = soundOn ? 1 : 0; master.connect(actx.destination); }
+    return actx;
+  }
+  function tone(t0, f0, f1, dur, g, type = 'sine') {
+    const a = ac(), o = a.createOscillator(), gn = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+    gn.gain.setValueAtTime(0.0001, t0); gn.gain.exponentialRampToValueAtTime(g, t0 + Math.min(.02, dur * .25)); gn.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(gn); gn.connect(master); o.start(t0); o.stop(t0 + dur + .03);
+  }
+  function bell(t0, f, g, dur) { tone(t0, f, f, dur, g); tone(t0, f * 2.76, f * 2.76, dur * .35, g * .22); }
+  function noiseHit(t0, dur, freq, g, q) {
+    const a = ac(), len = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, len, a.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), gn = a.createGain();
+    s.buffer = b; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q; gn.gain.value = g;
+    s.connect(f); f.connect(gn); gn.connect(master); s.start(t0);
+  }
+  function startAmbient() {
+    if (windOn || !soundOn) return; windOn = true;
+    const a = ac(), sr = a.sampleRate, len = sr * 6, N = sr, buf = a.createBuffer(1, len, sr), d = buf.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < len; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+    for (let i = 0; i < N; i++) d[len - N + i] = d[len - N + i] * (1 - i / N) + d[i] * (i / N);   // seamless loop
+    const src = a.createBufferSource(); src.buffer = buf; src.loop = true; src.loopStart = N / sr; src.loopEnd = len / sr;
+    const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520;
+    const wg = a.createGain(); wg.gain.value = 0.05;
+    const lfo = a.createOscillator(), lg = a.createGain(); lfo.frequency.value = 0.07; lg.gain.value = 0.03; lfo.connect(lg); lg.connect(wg.gain); lfo.start();
+    src.connect(lp); lp.connect(wg); wg.connect(master); src.start();
+  }
+  const bird = () => { const t = ac().currentTime + .05, base = 2500 + Math.random() * 1500, n = 2 + Math.floor(Math.random() * 3); for (let i = 0; i < n; i++) tone(t + i * .13, base, base * (1.2 + Math.random() * .35), .09, .022); };
+  const cricket = () => { const t = ac().currentTime + .05; for (let i = 0; i < 3; i++) tone(t + i * .065, 4400, 4320, .035, .007); };
+  const munch = () => { if (!soundOn) return; const t = ac().currentTime; for (let i = 0; i < 3; i++) noiseHit(t + i * .16, .07, 1700 + Math.random() * 700, .32, 1.2); };
+  let lastPop = 0;
+  const popSoft = () => { if (!soundOn || Date.now() - lastPop < 110) return; lastPop = Date.now(); const f = 650 + Math.random() * 700; tone(ac().currentTime, f, f * 1.9, .05, .035); };
+  const splash = () => { if (soundOn) noiseHit(ac().currentTime, 1, 3000, .22, .6); };
+  const chime = () => { if (!soundOn) return; const t = ac().currentTime; [1047, 1319, 1568, 2093].forEach((f, i) => bell(t + i * .09, f, .05, 1.2)); };
+  const twinkle = () => { if (!soundOn) return; const t = ac().currentTime; [1568, 2093, 2637].forEach((f, i) => bell(t + i * .07, f, .035, .9)); };
+  const shutter = () => { if (!soundOn) return; const t = ac().currentTime; noiseHit(t, .05, 2500, .5, .8); noiseHit(t + .09, .06, 1800, .4, .8); };
+  function drawSound() { soundBtn.textContent = soundOn ? '🔊' : '🔇'; }
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn; try { localStorage.setItem('my_cow_sound', soundOn ? '1' : '0'); } catch (e) {}
+    ac(); master.gain.setTargetAtTime(soundOn ? 1 : 0, actx.currentTime, .05); startAmbient(); drawSound();
+  });
+  drawSound();
+  addEventListener('pointerdown', () => { if (soundOn) startAmbient(); }, true);
+  const _moo = moo; moo = function (p) { if (soundOn) _moo(p); };
+  const _synthMoo = synthMoo; synthMoo = function (p, o) { if (soundOn) _synthMoo(p, o); };
+
+  /* ---------- a day on the meadow: day → sunset → night → dawn ---------- */
+  const CYCLE = 360;
+  const LOOK = {
+    day:    { sky: ['#5FB4F0', '#9AD3F7', '#CDEBFB'], ov: '#FFFFFF', ova: 0,   cowB: 1,   cowS: 0,   sun: 0,   sunC: '#FFE27A', moon: 0,  stars: 0,   flies: 0, mus: 0, night: 0 },
+    golden: { sky: ['#7AA7E6', '#F7B98B', '#FFE0A3'], ov: '#FFB078', ova: .22, cowB: 1,   cowS: .18, sun: .35, sunC: '#FFB45A', moon: 0,  stars: 0,   flies: 0, mus: .6, night: 0 },
+    sunset: { sky: ['#5B5FA8', '#E9878F', '#FFB27A'], ov: '#F08C80', ova: .32, cowB: .93, cowS: .28, sun: .78, sunC: '#FF7A4A', moon: .25, stars: .2, flies: .2, mus: 1, night: .2 },
+    night:  { sky: ['#0F1C44', '#1E2D5E', '#33457A'], ov: '#3A4C96', ova: .58, cowB: .74, cowS: 0,   sun: 1,   sunC: '#FF7A4A', moon: 1,  stars: 1,   flies: 1, mus: 1, night: 1 },
+    dawn:   { sky: ['#8BA9E0', '#F4B9B0', '#FFE2B8'], ov: '#FFC2A0', ova: .18, cowB: .96, cowS: .1,  sun: .42, sunC: '#FFC86A', moon: .1, stars: .05, flies: 0, mus: .2, night: 0 }
+  };
+  const KF = [[0, 'day'], [150, 'day'], [175, 'golden'], [205, 'sunset'], [235, 'night'], [325, 'night'], [345, 'dawn'], [360, 'day']];
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mixC = (a, b, k) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+  let dayT = 0;
+  function phase(t = dayT) {
+    let i = 0; while (i < KF.length - 2 && t >= KF[i + 1][0]) i++;
+    const [ta, na] = KF[i], [tb, nb] = KF[i + 1], A = LOOK[na], B = LOOK[nb];
+    let k = Math.max(0, Math.min(1, (t - ta) / (tb - ta))); k = k * k * (3 - 2 * k);
+    const o = {};
+    for (const key in A) o[key] = Array.isArray(A[key]) ? A[key].map((c, j) => mixC(c, B[key][j], k)) : typeof A[key] === 'string' ? mixC(A[key], B[key], k) : A[key] + (B[key] - A[key]) * k;
+    return o;
+  }
+  function applySky() {
+    const p = phase();
+    document.body.style.background = `linear-gradient(180deg, ${p.sky[0]} 0%, ${p.sky[1]} 45%, ${p.sky[2]} 68%)`;
+    dusk.style.background = p.ov; dusk.style.opacity = p.ova.toFixed(3);
+    sunEl.style.transform = `translateY(${(p.sun * 58).toFixed(2)}vh)`;
+    sunEl.style.background = `radial-gradient(circle at 40% 40%, #FFF6C8, ${p.sunC} 60%, ${mixC(p.sunC, '#FF5A3A', .25)})`;
+    const sc = hex(p.sunC); sunEl.style.boxShadow = `0 0 60px 20px rgba(${sc.join(',')}, .55)`;
+    moon.style.opacity = p.moon.toFixed(3); moon.style.transform = `translateY(${((1 - p.moon) * 14).toFixed(2)}vh)`;
+    stars.style.opacity = p.stars.toFixed(3); flies.style.opacity = p.flies.toFixed(3);
+    cowFlip.style.filter = `brightness(${p.cowB.toFixed(3)}) sepia(${p.cowS.toFixed(3)})`;
+  }
+  window.cowClock = t => { dayT = t; applySky(); drawWish(); };
+
+  /* lullaby: a soft music box at sunset and night */
+  const MEL = [76, 79, 81, 79, 76, 74, 72, 74, 76, 79, 81, 84, 81, 79, 76, 79, 81, 84, 86, 84, 81, 79, 76, 74, 72, 74, 76, 79, 76, 74, 72, 0];
+  const BASS = [48, 43, 45, 41];
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  let step = 0;
+  setInterval(() => {
+    if (!soundOn || !windOn || document.hidden) return;
+    const p = phase(); if (p.mus < .05 || nameBox.classList.contains('open')) { step = 0; return; }
+    const t = ac().currentTime + .03, m = MEL[step % MEL.length];
+    if (m) bell(t, mtof(m), .028 * p.mus, 1.5);
+    if (step % 4 === 0) bell(t, mtof(BASS[(step / 4) % 4] + 12), .02 * p.mus, 2.2);
+    step++;
+  }, 460);
+  setInterval(() => {   // birds by day, crickets by night
+    if (!soundOn || !windOn || document.hidden) return;
+    const p = phase();
+    if (p.night < .3 && Math.random() < .14) bird();
+    if (p.night > .6 && Math.random() < .5) cricket();
+  }, 700);
+
+  /* ---------- the cow's little wishes ---------- */
+  const WISH_KEY = 'my_cow_wish';
+  let W = { day: 1, list: [], i: 0, c: 0, done: 0 };
+  try { const w = JSON.parse(localStorage.getItem(WISH_KEY) || 'null'); if (w && Array.isArray(w.list)) W = Object.assign(W, w); } catch (e) {}
+  const saveWish = () => { try { localStorage.setItem(WISH_KEY, JSON.stringify(W)); } catch (e) {} };
+  function newWishes() { const pool = WISHES.map(w => w.id); W.list = []; while (W.list.length < 3) W.list.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]); W.i = 0; W.c = 0; W.done = 0; saveWish(); }
+  if (!W.list.length) newWishes();
+  const curWish = () => W.i < W.list.length ? WISHES.find(w => w.id === W.list[W.i]) : null;
+  let wishOn = false, cheering = false;
+  function drawWish() {
+    document.getElementById('wTitle').textContent = TX.wishOf(nameOf());
+    wishEl.querySelectorAll('.dots i').forEach((d, k) => d.classList.toggle('on', k < W.done));
+    const w = curWish(), night = phase().night > .5;
+    let text, prog = '', how = '';
+    if (cheering) text = TX.yay;
+    else if (w) { text = w.t; prog = w.n > 1 ? ` ${W.c}/${w.n}` : ''; how = w.how; }
+    else text = night ? TX.nightCard : TX.allCard;
+    document.getElementById('wText').textContent = text;
+    document.getElementById('wProg').textContent = prog;
+    document.getElementById('wHow').textContent = how;
+  }
+  function announce() {
+    const w = curWish(); drawWish(); if (!w) return;
+    if (w.ev === 'bath') { if (st.clean > 50) { st.clean = 48; render(); } rinsed = false; say(TX.muddy, 2000); setTimeout(() => say(w.t, 2200), 2100); }
+    else say(w.t, 2400);
+    if (w.ev === 'dress' && !closet.unlocked.some(id => !Object.values(closet.wear).includes(id))) setTimeout(unlockNext, 2500);   // something new to try on
+  }
+  function wishEvent(ev) {
+    const w = curWish(); if (!wishOn || cheering || !w || w.ev !== ev) return;
+    W.c++; saveWish();
+    if (W.c >= w.n) wishDone(); else drawWish();
+  }
+  function wishDone() {
+    W.i++; W.c = 0; W.done++; saveWish();
+    cheering = true; drawWish();
+    wishEl.classList.remove('done'); void wishEl.offsetWidth; wishEl.classList.add('done');
+    chime(); hearts(4); bump('mood', 12);
+    const r = wishEl.getBoundingClientRect();
+    for (let i = 0; i < 6; i++) setTimeout(() => fx('sparkle', r.left + Math.random() * r.width, r.top + Math.random() * r.height, '✨'), i * 70);
+    setTimeout(() => say(pick(TX.thanks), 1500), 1700);
+    if (W.done >= 3) { toast(TX.all, 2600); setTimeout(unlockNext, 2900); }
+    else toast(TX.came(W.done), 2000);
+    setTimeout(() => { cheering = false; announce(); }, 3600);
+  }
+  function unlockNext() {
+    const next = UNLOCK_ORDER.find(id => !closet.unlocked.includes(id)); if (!next) return;
+    closet.unlocked.push(next); saveCloset();
+    const it = ITEMS.find(i => i.id === next);
+    toast(TX.unlocked(it), 3200);
+    document.getElementById('dressBtn').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 500, iterations: 2 });
+    if (wardrobe.classList.contains('open')) drawCloset();
+  }
+  wishEl.addEventListener('click', () => { const w = curWish(); if (w && !cheering) say(w.t, 2000); });
+  setInterval(() => {   // the first wish arrives once she has a name
+    if (wishOn || nameBox.classList.contains('open') || !cowName) return;
+    wishOn = true; drawWish();
+    setTimeout(() => { wishEl.classList.add('show'); announce(); }, 1800);
+  }, 500);
+
+  /* hook the wishes and little sounds into what she already does */
+  const _petHop = petHop; petHop = function () { _petHop(); wishEvent('pet'); };
+  const _stroke = stroke; stroke = function (d) { const before = strokeDist; _stroke(d); if (strokeDist === 0 && before + d > 45) wishEvent('pet'); };
+  const _eatPile = eatPile; eatPile = function (p) { _eatPile(p); setTimeout(munch, 250); setTimeout(munch, 950); setTimeout(() => wishEvent('feed'), 2000); };
+  const _handFeed = handFeed; handFeed = function (e) {
+    const ok = !(action === 'eat' || action === 'hop'); _handFeed(e);
+    if (ok) { setTimeout(munch, 480); setTimeout(() => { const w = curWish(); wishEvent(w && w.ev === 'hand' ? 'hand' : 'feed'); }, 900); }
+  };
+  const _scrub = scrub; scrub = function (d, e) { _scrub(d, e); if (action === 'bath') popSoft(); };
+  const _rinse = rinse; rinse = function () { _rinse(); splash(); setTimeout(() => wishEvent('bath'), 1300); };
+  const _found = foundTreasure; foundTreasure = function (t) { _found(t); twinkle(); setTimeout(() => wishEvent('find'), 1600); };
+  let wearBefore = {};
+  wGrid.addEventListener('click', () => { wearBefore = Object.assign({}, closet.wear); }, true);
+  wGrid.addEventListener('click', e => {
+    const b = e.target.closest('.item'); if (!b) return;
+    const id = b.dataset.id;
+    if (Object.values(closet.wear).includes(id) && !Object.values(wearBefore).includes(id)) wishEvent('dress');
+  });
+
+  /* ---------- the clock ---------- */
+  let lastTick = Date.now();
+  setInterval(() => {
+    const now = Date.now(), dt = Math.min(2, (now - lastTick) / 1000); lastTick = now;
+    if (document.hidden || nameBox.classList.contains('open') || photoBox.classList.contains('open')) return;
+    const before = dayT; dayT += dt;
+    if (before < 185 && dayT >= 185) { say(TX.sunset, 2200); setTimeout(() => toast(TX.photoAsk, 3400), 1600); photoBtn.classList.add('pulse'); }
+    if (before < 240 && dayT >= 240) say(TX.night, 2200);
+    if (dayT >= CYCLE) {
+      dayT -= CYCLE; W.day = (W.day || 1) + 1; newWishes(); photoBtn.classList.remove('pulse');
+      toast(TX.newDay(W.day), 2600); setTimeout(announce, 2400);
+    }
+    applySky(); if (before < 235 !== dayT < 235) drawWish();
+  }, 250);
+  setInterval(() => {   // sleepy at night
+    if (phase().night > .8 && action === 'idle' && !bubble.classList.contains('show')) { say('Zzz… 💤', 1800); }
+  }, 11000);
+  applySky();
+
+  /* ---------- the polaroid ---------- */
+  const rnd = s => { const v = Math.sin(s * 99.13 + 1.7) * 43758.5453; return v - Math.floor(v); };
+  const FONT = '-apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif';
+  const EMO = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+  function paintPhoto() {
+    return new Promise(resolve => {
+      const C = document.createElement('canvas'); C.width = 1080; C.height = 1350;
+      const g = C.getContext('2d'), p = phase(), X = 160, Y = 120, S = 760;
+      g.fillStyle = '#FFF4E6'; g.fillRect(0, 0, 1080, 1350);
+      for (let i = 0; i < 26; i++) { g.fillStyle = ['#FFD9C2', '#FFE9A8', '#D6EFC4', '#CDE7FA'][i % 4]; g.beginPath(); g.arc(rnd(i + 40) * 1080, rnd(i + 80) * 1350, 4 + rnd(i) * 8, 0, 7); g.fill(); }
+      g.save(); g.translate(540, 640); g.rotate(-0.025); g.translate(-540, -640);
+      g.shadowColor = 'rgba(80,60,40,.25)'; g.shadowBlur = 40; g.shadowOffsetY = 14;
+      g.fillStyle = '#fff'; g.fillRect(120, 80, 840, 1080);
+      g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
+      g.save(); g.beginPath(); g.rect(X, Y, S, S); g.clip();
+      const sk = g.createLinearGradient(0, Y, 0, Y + S); sk.addColorStop(0, p.sky[0]); sk.addColorStop(.45, p.sky[1]); sk.addColorStop(.68, p.sky[2]);
+      g.fillStyle = sk; g.fillRect(X, Y, S, S);
+      if (p.stars > .05) { g.globalAlpha = p.stars; g.fillStyle = '#fff'; for (let i = 0; i < 44; i++) { g.beginPath(); g.arc(X + rnd(i * 7.1) * S, Y + rnd(i * 3.3) * S * .55, 1.5 + rnd(i) * 2.5, 0, 7); g.fill(); } g.globalAlpha = 1; }
+      const sx = X + S - 150, sy = Y + 120 + p.sun * S * .6, sg = g.createRadialGradient(sx - 15, sy - 15, 5, sx, sy, 62);
+      sg.addColorStop(0, '#FFF6C8'); sg.addColorStop(.6, p.sunC); sg.addColorStop(1, mixC(p.sunC, '#FF5A3A', .25));
+      g.shadowColor = p.sunC; g.shadowBlur = 60; g.fillStyle = sg; g.beginPath(); g.arc(sx, sy, 62, 0, 7); g.fill(); g.shadowBlur = 0;
+      if (p.moon > .05) { g.globalAlpha = p.moon; g.shadowColor = 'rgba(255,244,200,.7)'; g.shadowBlur = 40; g.fillStyle = '#FFF4C4'; g.beginPath(); g.arc(X + 170, Y + 130 + (1 - p.moon) * 80, 44, 0, 7); g.fill(); g.shadowBlur = 0; g.globalAlpha = 1; }
+      g.fillStyle = '#8FD16A'; g.beginPath(); g.ellipse(X + S / 2, Y + S * .66, S * .78, S * .2, 0, Math.PI, 2 * Math.PI); g.fill();
+      const gr = g.createLinearGradient(0, Y + S * .64, 0, Y + S); gr.addColorStop(0, '#74C44E'); gr.addColorStop(1, '#5DB23C');
+      g.fillStyle = gr; g.fillRect(X, Y + S * .64, S, S * .36);
+      g.lineCap = 'round'; g.lineWidth = 4;
+      for (let i = 0; i < 34; i++) {
+        const tx = X + rnd(i * 1.7 + 3) * S, ty = Y + S * .68 + rnd(i * 2.9 + 1) * S * .3, h = 16 + rnd(i * 5.3) * 14;
+        g.strokeStyle = ['#4FA332', '#62B843', '#3E9228'][i % 3];
+        g.beginPath(); g.moveTo(tx, ty); g.quadraticCurveTo(tx - 4, ty - h * .5, tx - 9, ty - h); g.moveTo(tx, ty); g.lineTo(tx, ty - h * 1.1); g.moveTo(tx, ty); g.quadraticCurveTo(tx + 4, ty - h * .5, tx + 9, ty - h * .9); g.stroke();
+      }
+      for (let i = 0; i < 16; i++) {
+        const fx0 = X + rnd(i * 4.1 + 9) * S, fy0 = Y + S * .7 + rnd(i * 6.7 + 2) * S * .28;
+        g.fillStyle = ['#FFFFFF', '#FFE27A', '#FFB3C1'][i % 3]; [[0, -6], [6, 0], [0, 6], [-6, 0]].forEach(([a, b]) => { g.beginPath(); g.arc(fx0 + a, fy0 + b, 5, 0, 7); g.fill(); });
+        g.fillStyle = '#F5A623'; g.beginPath(); g.arc(fx0, fy0, 3.5, 0, 7); g.fill();
+      }
+      if (p.ova > .01) { g.globalCompositeOperation = 'multiply'; g.globalAlpha = p.ova * .85; g.fillStyle = p.ov; g.beginPath(); g.ellipse(X + S / 2, Y + S * .66, S * .78, S * .2, 0, Math.PI, 2 * Math.PI); g.rect(X, Y + S * .64, S, S * .36); g.fill(); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; }
+      const cw = 600, ch = cw * 160 / 230, cx = X + (S - cw) / 2 + 10, cy = Y + S - ch - 46;
+      const finish = img => {
+        g.fillStyle = 'rgba(0,0,0,.16)'; g.beginPath(); g.ellipse(cx + cw * .47, cy + ch - 6, cw * .34, 14, 0, 0, 7); g.fill();
+        g.filter = `brightness(${p.cowB}) sepia(${p.cowS})`;
+        g.fillStyle = '#000';   // emoji take the fill's alpha, keep it solid
+        if (img) g.drawImage(img, cx, cy, cw, ch);
+        else { g.font = `300px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🐄', cx + cw / 2, cy + ch / 2); }
+        if (img) ['neck', 'face', 'hat'].forEach(slot => {
+          const it = ITEMS.find(i => i.id === closet.wear[slot]); if (!it) return;
+          g.save(); g.translate(cx + it.x * cw / 230, cy + it.y * ch / 160); if (it.rot) g.rotate(it.rot * Math.PI / 180);
+          g.font = `${it.size * cw / 230}px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(it.emoji, 0, 0); g.restore();
+        });
+        g.filter = 'none';
+        if (p.flies > .05) { g.globalAlpha = p.flies; for (let i = 0; i < 14; i++) { g.shadowColor = 'rgba(255,240,140,.9)'; g.shadowBlur = 18; g.fillStyle = '#FFF6A8'; g.beginPath(); g.arc(X + rnd(i * 9.7) * S, Y + S * .5 + rnd(i * 2.1) * S * .45, 4, 0, 7); g.fill(); } g.shadowBlur = 0; g.globalAlpha = 1; }
+        g.fillStyle = '#000'; g.font = `54px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('💕', cx + cw * .9, cy + 10);
+        g.restore();   // photo clip
+        const when = p.night > .5 ? 2 : p.ova > .15 ? 1 : 0;
+        const date = new Date().toLocaleDateString(ZH ? 'zh-CN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+        g.fillStyle = '#2E3B25'; g.font = `800 64px ${FONT}`; g.fillText(TX.photoTitle(nameOf()), 540, Y + S + 98);
+        g.fillStyle = '#7A6A50'; g.font = `500 32px ${FONT}`; g.fillText(`${date} · ${TX.when[when]}`, 540, Y + S + 150);
+        g.fillStyle = '#A08C70'; g.font = `500 28px ${FONT}`; g.fillText(TX.dayLine(W.day || 1, W.done), 540, Y + S + 192);
+        g.restore();   // tilt
+        g.textAlign = 'center'; g.fillStyle = '#A08C70'; g.font = `600 28px ${FONT}`; g.fillText(`🐄 ${TX.brand} · jooozhu320-nyu.github.io/little-cow`, 540, 1268);
+        let url; try { url = C.toDataURL('image/jpeg', .92); } catch (e) { url = ''; }
+        resolve(url);
+      };
+      try {
+        const sv = document.querySelector('#cow svg').cloneNode(true);
+        ['eyeHappy', 'eyeLid', 'accHat', 'accFace', 'accNeck'].forEach(id => { const el = sv.querySelector('#' + id); if (el) el.remove(); });
+        sv.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); sv.setAttribute('width', '920'); sv.setAttribute('height', '640');
+        const img = new Image();
+        img.onload = () => finish(img); img.onerror = () => finish(null);
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(sv));
+      } catch (e) { finish(null); }
+    });
+  }
+  const pImg = document.getElementById('pImg'), pShare = document.getElementById('pShare');
+  const toBlob = url => { const [h, b] = url.split(','), bin = atob(b), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type: 'image/jpeg' }); };
+  let canShare = false; try { canShare = !!(navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.jpg', { type: 'image/jpeg' })] })); } catch (e) {}
+  if (!canShare) pShare.style.display = 'none';
+  async function takePhoto() {
+    photoBtn.classList.remove('pulse');
+    shutter(); flash.classList.add('on'); setTimeout(() => flash.classList.remove('on'), 60);
+    const url = await paintPhoto(); if (!url) return;
+    pImg.src = url; photoBox.classList.add('open'); cursorEl.style.display = 'none';
+    hearts(2); bump('mood', 5);
+  }
+  photoBtn.addEventListener('click', takePhoto);
+  document.getElementById('pClose').addEventListener('click', () => photoBox.classList.remove('open'));
+  photoBox.addEventListener('click', e => { if (e.target === photoBox) photoBox.classList.remove('open'); });
+  document.getElementById('pSave').addEventListener('click', () => {
+    const a = document.createElement('a'); a.href = pImg.src; a.download = `${nameOf()}.jpg`; document.body.appendChild(a); a.click(); a.remove();
+  });
+  pShare.addEventListener('click', async () => {
+    try { await navigator.share({ files: [new File([toBlob(pImg.src)], 'my-little-cow.jpg', { type: 'image/jpeg' })], title: TX.brand, text: TX.shareText }); } catch (e) {}
+  });
+})();
 
 render();
 </script>
